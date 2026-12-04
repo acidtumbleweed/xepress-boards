@@ -1,0 +1,13 @@
+<div class="xb">
+    <boards-bar bar="{bar}" />
+    <form method="get" action="{action}" class="xb-box xb-search-big" role="search">
+        <input type="search" name="q" value="{q}" placeholder="Words to look for" class="xb-input" aria-label="Search the forums"> <button type="submit" class="xb-button is-primary">Search</button>
+    </form>
+    <if cond="{searched}">
+        <p class="xb-muted">{count}</p>
+        <foreach collection="{results}" as="r">
+            <div class="xb-box xb-result"><a class="xb-title" href="{r[url]}">{r[title]}</a> <span class="xb-muted xb-small">by <boards-name person="{r[who]}" />, <boards-when date="{r[date]}" iso="{r[iso]}" /></span><p class="xb-excerpt">{r[excerpt]}</p></div>
+        </foreach>
+    </if>
+    <boards-here here="{here}" />
+</div>

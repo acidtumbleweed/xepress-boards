@@ -1,0 +1,35 @@
+<admin-layout title="Forum people">
+    <div class="page-head">
+        <bulma-title size="3">👥 People on the forums</bulma-title>
+        <div class="buttons"><a class="button is-small" href="{back}">← Forums</a><a class="button is-small" href="{ranksUrl}">🎖️ Ranks</a></div>
+    </div>
+    <form method="post" action="{action}" class="box" style="max-width: 46rem">
+        <csrf-field />
+        <bulma-subtitle size="5">Give someone a rank</bulma-subtitle>
+        <if cond="{message}"><bulma-notification color="warning">{message}</bulma-notification></if>
+        <div class="field is-grouped is-grouped-multiline">
+            <div class="control is-expanded"><input class="input" name="person" placeholder="Their address name (…/u/ada-lark)" required aria-label="Who"></div>
+            <div class="control"><div class="select"><select name="rank" aria-label="Rank"><option value="">What their posts earn</option><foreach collection="{ranks}" as="r"><option value="{r[value]}">{r[label]}</option></foreach></select></div></div>
+            <div class="control"><button type="submit" class="button is-primary">Give</button></div>
+        </div>
+    </form>
+    <div class="box p-0"><table class="table is-fullwidth is-hoverable">
+        <thead><tr><th>Person</th><th>Rank</th><th class="has-text-right">Posts</th><th>Last here</th><th></th></tr></thead>
+        <tbody>
+        <foreach collection="{people}" as="p">
+            <tr>
+                <td><a href="{p[url]}" target="_blank" style="{p[style]}"><if cond="{p[badge]}">{p[badge]} </if>{p[name]}</a><if cond="{p[role]}"> <span class="tag">{p[role]}</span></if><if cond="{p[private]}"> <span class="tag" title="Not shown in who's here">private</span></if></td>
+                <td>{p[rank]}<if cond="{p[given]}"> <span class="is-size-7 xp-muted">(given)</span></if></td>
+                <td class="has-text-right">{p[postsText]}</td>
+                <td class="is-size-7">{p[lastSeen]}</td>
+                <td class="has-text-right"><form method="post" action="{action}" class="field has-addons is-justify-content-flex-end">
+                    <csrf-field /><input type="hidden" name="person" value="{p[slugText]}">
+                    <div class="control"><div class="select is-small"><select name="rank" aria-label="Rank"><option value="">What their posts earn</option><foreach collection="{ranks}" as="r"><option value="{r[value]}">{r[label]}</option></foreach></select></div></div>
+                    <div class="control"><button class="button is-small">Set</button></div>
+                </form></td>
+            </tr>
+        <else />
+            <tr><td colspan="5" class="xp-muted">Nobody has posted yet.</td></tr>
+        </foreach>
+        </tbody></table></div>
+</admin-layout>

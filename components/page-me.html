@@ -1,0 +1,16 @@
+<div class="xb">
+    <boards-bar bar="{bar}" />
+    <form method="post" action="{action}" class="xb-box xb-write">
+        <input type="hidden" name="_token" value="{compose[token]}">
+        <if cond="{hasErrors}"><div class="xb-errors" role="alert"><foreach collection="{errors}" as="e"><p>{e}</p></foreach></div></if>
+        <p class="xb-muted">You're <boards-name person="{person}" /><if cond="{person[rank]}"> ({person[rank]})</if>. Your name and picture are on <a href="{accountUrl}">your account</a>.</p>
+        <label class="xb-label">About you <span class="xb-muted xb-small">(up to {aboutMax} characters)</span></label>
+        <boards-compose compose="{compose}" name="about" rows="6" label="A few words about you" value="{form[about]}" />
+        <label class="xb-label">Signature <span class="xb-muted xb-small">(under your posts, up to {signatureMax} characters, no pictures)</span>
+            <textarea name="signature" rows="2" maxlength="300" class="xb-input">{form[signature]}</textarea></label>
+        <label class="xb-check"><if cond="{form[private]}"><input type="checkbox" name="private" value="1" checked><else /><input type="checkbox" name="private" value="1"></if>
+            Private: don't show me in “Who's here” or when I was last here</label>
+        <div class="xb-actions"><button type="submit" class="xb-button is-primary">Save</button></div>
+    </form>
+    <boards-here here="{here}" />
+</div>

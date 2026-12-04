@@ -1,0 +1,12 @@
+{
+    "slug": "boards",
+    "name": "Boards",
+    "version": "1.0.0",
+    "author": "xepress",
+    "homepage": "https://github.com/acidtumbleweed/xepress-boards",
+    "description": "A community forum in the style of phpBB: categories of forums, topics and replies, per-role permissions, moderation, reports, ranks with coloured names, profiles and who's here. Links and embeds for articles and pages.",
+    "main": "Xepress\\Plugins\\Boards\\Boards",
+    "autoload": {
+        "Xepress\\Plugins\\Boards\\": "src/"
+    }
+}

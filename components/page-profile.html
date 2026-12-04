@@ -1,0 +1,30 @@
+<div class="xb">
+    <boards-bar bar="{bar}" />
+    <section class="xb-box xb-profile">
+        <div class="xb-profile-head">
+            <boards-avatar person="{person}" />
+            <div>
+                <h2 class="xb-h"><boards-name person="{person}" /></h2>
+                <p class="xb-muted"><if cond="{person[rank]}"><span class="xb-rank" style="{person[style]}">{person[rank]}</span> · </if><if cond="{person[role]}">{person[role]} · </if>{person[posts]} posts · joined {person[joined]}<if cond="{lastSeen}"> · last here <boards-when date="{lastSeen}" iso="{lastSeenIso}" /></if></p>
+                <p class="xb-small">
+                    <if cond="{website}"><a href="{website}" rel="nofollow ugc noopener">🌐 Website</a> </if>
+                    <if cond="{authorPage}"><a href="{authorPage}">✍️ Their articles</a> </if>
+                    <if cond="{mine}"><a href="{editUrl}">✏️ Edit your forum profile</a></if>
+                    <if cond="{reportUrl}"><a href="{reportUrl}" class="xb-report">⚑ Report this profile</a> </if>
+                    <if cond="{reportPersonUrl}"><a href="{reportPersonUrl}" class="xb-report">⚑ Report this person</a></if>
+                </p>
+            </div>
+        </div>
+        <if cond="{hasAbout}"><div class="xb-body">{about}</div></if>
+        <if cond="{hasSignature}"><div class="xb-signature">{signature}</div></if>
+    </section>
+    <section class="xb-box">
+        <h2 class="xb-h">Recent posts</h2>
+        <foreach collection="{recent}" as="r">
+            <p class="xb-recent"><a href="{r[url]}">{r[title]}</a> <span class="xb-muted xb-small">· <boards-when date="{r[date]}" iso="{r[iso]}" /></span><br><span class="xb-excerpt">{r[excerpt]}</span></p>
+        <else />
+            <p class="xb-muted">No posts you can see yet.</p>
+        </foreach>
+    </section>
+    <boards-here here="{here}" />
+</div>

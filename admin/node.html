@@ -1,0 +1,35 @@
+<admin-layout title="{title}">
+    <div class="page-head">
+        <bulma-title size="3">{heading}</bulma-title>
+        <div class="buttons"><a class="button is-small" href="{back}">← Forums</a></div>
+    </div>
+    <form method="post" action="{action}" class="box" style="max-width: 46rem">
+        <csrf-field /><input type="hidden" name="id" value="{id}">
+        <if cond="{hasErrors}"><bulma-notification color="danger"><foreach collection="{errors}" as="e"><p>{e}</p></foreach></bulma-notification></if>
+        <div class="columns">
+            <div class="column is-9"><div class="field"><label class="label" for="bn-name">Name</label><input class="input" id="bn-name" name="name" value="{form[name]}" maxlength="80" required></div></div>
+            <div class="column is-3"><div class="field"><label class="label" for="bn-icon">Icon</label><input class="input" id="bn-icon" name="icon" value="{form[icon]}" maxlength="4" placeholder="💬"></div></div>
+        </div>
+        <div class="field"><label class="label" for="bn-desc">Description</label><input class="input" id="bn-desc" name="description" value="{form[description]}" maxlength="300"></div>
+        <div class="field"><label class="label" for="bn-slug">Address name</label><input class="input" id="bn-slug" name="slug" value="{form[slug]}" maxlength="50" placeholder="made from the name">
+            <p class="help">Forums are at {base}<em>address-name</em>; for a category it's the index's #anchor.</p></div>
+        <div class="field"><label class="label" for="bn-parent">Where</label>
+            <div class="select"><select id="bn-parent" name="parent">
+                <if cond="{form[parent]}"><option value="">A category (holds forums)</option><else /><option value="" selected>A category (holds forums)</option></if>
+                <if cond="{canBeForum}"><foreach collection="{parents}" as="p"><if cond="{p[selected]}"><option value="{p[value]}" selected>A forum in {p[label]}</option><else /><option value="{p[value]}">A forum in {p[label]}</option></if></foreach></if>
+            </select></div></div>
+
+        <bulma-subtitle size="5" class="mt-5">Who may</bulma-subtitle>
+        <if cond="{isForum}"><label class="checkbox mb-3"><if cond="{inherit}"><input type="checkbox" name="inherit" value="1" checked data-boards-inherit><else /><input type="checkbox" name="inherit" value="1" data-boards-inherit></if> Do what its category says (save to see the category's rules below)</label></if>
+        <div data-boards-rules>
+        <foreach collection="{actions}" as="a">
+            <div class="field">
+                <label class="label is-small" for="bn-{a[key]}">{a[label]}</label>
+                <div class="select is-small"><select id="bn-{a[key]}" name="rules[{a[key]}]"><foreach collection="{a[choices]}" as="c"><if cond="{c[selected]}"><option value="{c[value]}" selected>{c[label]}</option><else /><option value="{c[value]}">{c[label]}</option></if></foreach></select></div>
+                <p class="help">{a[help]}<if cond="{isForum}"> Its category: {a[inherited]}.</if></p>
+            </div>
+        </foreach>
+        </div>
+        <div class="buttons mt-5"><button type="submit" class="button is-primary">Save</button><a class="button" href="{back}">Cancel</a></div>
+    </form>
+</admin-layout>

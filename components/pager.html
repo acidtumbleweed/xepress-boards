@@ -1,0 +1,5 @@
+<if cond="{pager[show]}"><nav class="xb-pager" aria-label="Pages">
+    <if cond="{pager[prev]}"><a class="xb-page" href="{pager[prev]}" rel="prev">‹ Newer</a></if>
+    <foreach collection="{pager[numbers]}" as="n"><if cond="{n[current]}"><span class="xb-page is-current" aria-current="page">{n[n]}</span><else /><a class="xb-page" href="{n[url]}">{n[n]}</a></if></foreach>
+    <if cond="{pager[next]}"><a class="xb-page" href="{pager[next]}" rel="next">Older ›</a></if>
+</nav></if>

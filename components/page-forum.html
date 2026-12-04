@@ -1,0 +1,16 @@
+<div class="xb">
+    <boards-bar bar="{bar}" />
+    <div class="xb-actions">
+        <if cond="{canStart}"><a class="xb-button is-primary" href="{newUrl}">＋ New topic</a><elseif cond="{signIn}" /><a class="xb-button" href="{signIn}">Sign in to start a topic</a></if>
+        <boards-pager pager="{pager}" />
+    </div>
+    <div class="xb-list">
+        <foreach collection="{topics}" as="t">
+            <boards-topic-row topic="{t}" />
+        <else />
+            <p class="xb-box xb-empty">No topics yet.<if cond="{canStart}"> <a href="{newUrl}">Start the first one</a>.</if></p>
+        </foreach>
+    </div>
+    <div class="xb-actions"><span></span><boards-pager pager="{pager}" /></div>
+    <boards-here here="{here}" />
+</div>

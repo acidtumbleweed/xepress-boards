@@ -1,0 +1,12 @@
+<div class="xb xb-embed xb-topic-card">
+    <if cond="{found}">
+        <header><a class="xb-title" href="{topic[url]}">💬 {topic[title]}</a> <span class="xb-muted xb-small">in <a href="{topic[forumUrl]}">{topic[forum]}</a> · {topic[replies]} replies</span></header>
+        <if cond="{first}"><div class="xb-card-post"><p class="xb-small xb-muted"><boards-name person="{first[who]}" />, <boards-when date="{first[date]}" iso="{first[iso]}" /></p><div class="xb-body">{first[html]}</div></div></if>
+        <foreach collection="{replies}" as="r">
+            <div class="xb-card-reply"><p class="xb-small xb-muted"><boards-name person="{r[who]}" />, <a href="{r[url]}"><boards-when date="{r[date]}" iso="{r[iso]}" /></a></p><p>{r[excerpt]}</p></div>
+        </foreach>
+        <p><a class="xb-button" href="{topic[url]}">Join the conversation →</a></p>
+    <else />
+        <p class="xb-muted">This forum topic isn't available.</p>
+    </if>
+</div>

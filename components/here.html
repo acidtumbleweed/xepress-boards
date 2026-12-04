@@ -1,0 +1,4 @@
+<if cond="{here[show]}"><section class="xb-here" aria-label="Who's here">
+    <h2 class="xb-here-title">👥 Who's here <span class="xb-muted">(the last {here[minutes]} minutes)</span></h2>
+    <p><if cond="{here[count]}" eq="0">Nobody signed in right now.<else /><foreach collection="{here[people]}" as="p"><boards-name person="{p}" /><is_last not>, </is_last></foreach><if cond="{here[hidden]}" gt="0"><if cond="{here[hasPeople]}">, and </if>{here[hidden]} private <if cond="{here[hidden]}" eq="1">member<else />members</if></if>.</if></p>
+</section></if>

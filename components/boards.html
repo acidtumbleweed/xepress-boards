@@ -1,0 +1,10 @@
+<div class="xb xb-embed">
+    <foreach collection="{categories}" as="c">
+        <section class="xb-category">
+            <header class="xb-category-head"><h3><if cond="{c[icon]}">{c[icon]} </if>{c[name]}</h3></header>
+            <foreach collection="{c[forums]}" as="f"><boards-forum-row forum="{f}" stats="{stats}" /></foreach>
+        </section>
+    <else />
+        <p class="xb-empty"><a href="{home}">{title}</a></p>
+    </foreach>
+</div>

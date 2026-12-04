@@ -1,0 +1,8 @@
+<div class="xb xb-embed xb-latest">
+    <if cond="{title}"><h3 class="xb-h">{title}</h3></if>
+    <foreach collection="{topics}" as="t">
+        <boards-topic-row topic="{t}" />
+    <else />
+        <p class="xb-empty">Nothing yet. <a href="{home}">Visit the forums</a></p>
+    </foreach>
+</div>

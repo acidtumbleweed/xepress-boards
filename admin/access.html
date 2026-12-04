@@ -1,0 +1,15 @@
+<admin-layout title="Who runs the forums">
+    <div class="page-head">
+        <bulma-title size="3">🔑 Who runs the forums</bulma-title>
+        <div class="buttons"><a class="button is-small" href="{back}">← Forums</a></div>
+    </div>
+    <form method="post" action="{action}" class="box" style="max-width: 40rem">
+        <csrf-field />
+        <p class="mb-3">People with these roles can add, change and delete categories and forums, decide who may do what, manage ranks, and
+            moderate every forum. The owner and people whose role has <strong>Plugins</strong> always can; only they change this page and the settings.</p>
+        <foreach collection="{roles}" as="r">
+            <label class="checkbox is-block mb-2"><if cond="{r[checked]}"><input type="checkbox" name="managers[]" value="{r[value]}" checked><else /><input type="checkbox" name="managers[]" value="{r[value]}"></if> {r[label]}</label>
+        </foreach>
+        <button type="submit" class="button is-primary mt-3">Save</button>
+    </form>
+</admin-layout>

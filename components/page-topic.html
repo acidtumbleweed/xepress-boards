@@ -1,0 +1,74 @@
+<div class="xb">
+    <boards-bar bar="{bar}" />
+    <p class="xb-crumbs"><a href="{forum[url]}">← {forum[name]}</a>
+        <if cond="{topic[pinned]}"> · 📌 Pinned</if><if cond="{topic[locked]}"> · 🔒 Locked</if><if cond="{topic[hidden]}"> · <span class="xb-tag">hidden</span></if>
+        <if cond="{topic[replyNote]}"> · {topic[replyNote]}</if></p>
+    <boards-pager pager="{pager}" />
+    <foreach collection="{posts}" as="p">
+        <article class="xb-post" id="{p[anchor]}" class:is-hidden="{p[hidden]}">
+            <aside class="xb-author">
+                <boards-avatar person="{p[author]}" />
+                <boards-name person="{p[author]}" />
+                <if cond="{p[author][rank]}"><span class="xb-rank" style="{p[author][style]}">{p[author][rank]}</span></if>
+                <if cond="{p[author][role]}"><span class="xb-role">{p[author][role]}</span></if>
+                <if cond="{p[author][former]}"><else /><span class="xb-muted xb-small">{p[author][posts]} posts</span></if>
+            </aside>
+            <div class="xb-post-main">
+                <header class="xb-post-head xb-muted xb-small">
+                    <a href="{p[url]}">#{p[number]}</a> · <boards-when date="{p[date]}" iso="{p[iso]}" /><if cond="{p[hidden]}"> · <span class="xb-tag">hidden</span></if><if cond="{p[edited]}"> · <em>{p[edited]}</em></if>
+                </header>
+                <div class="xb-body">{p[html]}</div>
+                <if cond="{p[hasSignature]}"><div class="xb-signature">{p[signature]}</div></if>
+                <footer class="xb-post-actions xb-small">
+                    <if cond="{canReply}"><button type="button" class="xb-link" data-quote="{p[quote]}" data-quote-name="{p[quoteName]}">❝ Quote</button></if>
+                    <if cond="{p[canEdit]}"><a href="{p[editUrl]}">✏️ Edit</a></if>
+                    <if cond="{p[canHide]}"><form method="post" action="{p[hideUrl]}" class="xb-inline"><input type="hidden" name="_token" value="{bar[token]}"><button type="submit" class="xb-link"><if cond="{p[hidden]}">👁️ Show<else />🙈 Hide</if></button></form></if>
+                    <if cond="{p[canDelete]}"><form method="post" action="{p[deleteUrl]}" class="xb-inline" data-confirm="{p[confirm]}"><input type="hidden" name="_token" value="{bar[token]}"><button type="submit" class="xb-link xb-danger">🗑️ Delete</button></form></if>
+                    <if cond="{p[reportUrl]}"><a href="{p[reportUrl]}" class="xb-report">⚑ Report</a></if>
+                </footer>
+            </div>
+        </article>
+    </foreach>
+    <boards-pager pager="{pager}" />
+
+    <if cond="{canReply}">
+        <form method="post" action="{replyUrl}" class="xb-box xb-reply" id="reply">
+            <input type="hidden" name="_token" value="{bar[token]}">
+            <h2 class="xb-h">Reply</h2>
+            <boards-compose compose="{compose}" name="body" rows="6" label="Your reply" value="" />
+            <button type="submit" class="xb-button is-primary">Post the reply</button>
+        </form>
+    <elseif cond="{signIn}" />
+        <p class="xb-box"><a href="{signIn}">Sign in</a> to reply.</p>
+    <elseif cond="{why}" />
+        <p class="xb-box xb-muted">{why}</p>
+    </if>
+
+    <if cond="{author}">
+        <details class="xb-box xb-manage">
+            <summary>⚙️ Topic settings<if cond="{moderator}"> and moderation</if></summary>
+            <form method="post" action="{manageUrl}" class="xb-manage-form">
+                <input type="hidden" name="_token" value="{bar[token]}"><input type="hidden" name="do" value="replies">
+                <label>Who can reply
+                    <select name="mode"><foreach collection="{modes}" as="m"><if cond="{m[selected]}"><option value="{m[value]}" selected>{m[label]}</option><else /><option value="{m[value]}">{m[label]}</option></if></foreach></select></label>
+                <label>Only… <select name="roles"><foreach collection="{roles}" as="r"><if cond="{r[selected]}"><option value="{r[value]}" selected>{r[label]}</option><else /><option value="{r[value]}">{r[label]}</option></if></foreach></select></label>
+                <button type="submit" class="xb-button">Save</button>
+            </form>
+            <if cond="{moderator}">
+                <form method="post" action="{manageUrl}" class="xb-manage-form">
+                    <input type="hidden" name="_token" value="{bar[token]}">
+                    <if cond="{topic[pinned]}"><button class="xb-button" name="do" value="unpin">Unpin</button><else /><button class="xb-button" name="do" value="pin">📌 Pin</button></if>
+                    <if cond="{topic[locked]}"><button class="xb-button" name="do" value="unlock">Unlock</button><else /><button class="xb-button" name="do" value="lock">🔒 Lock</button></if>
+                    <if cond="{topic[hidden]}"><button class="xb-button" name="do" value="show">Show</button><else /><button class="xb-button" name="do" value="hide">🙈 Hide</button></if>
+                    <button class="xb-button xb-danger" name="do" value="delete" data-confirm="Delete this topic and every post in it?">🗑️ Delete</button>
+                </form>
+                <form method="post" action="{manageUrl}" class="xb-manage-form">
+                    <input type="hidden" name="_token" value="{bar[token]}"><input type="hidden" name="do" value="move">
+                    <label>Move to <select name="forum"><foreach collection="{forums}" as="f"><if cond="{f[selected]}"><option value="{f[value]}" selected>{f[label]}</option><else /><option value="{f[value]}">{f[label]}</option></if></foreach></select></label>
+                    <button type="submit" class="xb-button">Move</button>
+                </form>
+            </if>
+        </details>
+    </if>
+    <boards-here here="{here}" />
+</div>

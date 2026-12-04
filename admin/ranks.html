@@ -1,0 +1,46 @@
+<admin-layout title="Forum ranks">
+    <div class="page-head">
+        <bulma-title size="3">🎖️ Ranks</bulma-title>
+        <div class="buttons"><a class="button is-small" href="{back}">← Forums</a><a class="button is-small" href="{peopleUrl}">👥 Give a rank</a></div>
+    </div>
+    <p class="mb-4 xp-muted">Ranks make people stand out: a name colour, a badge and a title by their posts. They don't let anyone do more (roles do
+        that). A rank is <strong>earned</strong> from a number of posts (the highest earned wins) or <strong>given by hand</strong> (People), which
+        beats what posts earn. The default rank is for everyone else.</p>
+    <div class="box p-0"><table class="table is-fullwidth is-hoverable">
+        <thead><tr><th>Rank</th><th>How</th><th class="has-text-right">Given to</th><th></th></tr></thead>
+        <tbody>
+        <foreach collection="{ranks}" as="r">
+            <tr>
+                <td><strong style="{r[style]}"><if cond="{r[badge]}">{r[badge]} </if>{r[name]}</strong><if cond="{r[default]}"> <span class="tag">default</span></if></td>
+                <td class="is-size-7">{r[earned]}</td>
+                <td class="has-text-right">{r[given]}</td>
+                <td class="has-text-right"><form method="post" action="{action}" class="buttons are-small is-right is-flex-wrap-nowrap">
+                    <csrf-field /><input type="hidden" name="id" value="{r[idText]}">
+                    <button class="button" name="do" value="up">↑</button><button class="button" name="do" value="down">↓</button>
+                    <a class="button" href="{r[editUrl]}">Edit</a>
+                    <button class="button is-danger is-outlined" name="do" value="delete" data-confirm="Delete this rank? People given it go back to what their posts earn.">Delete</button>
+                </form></td>
+            </tr>
+        <else />
+            <tr><td colspan="4" class="xp-muted">No ranks yet.</td></tr>
+        </foreach>
+        </tbody></table></div>
+
+    <form method="post" action="{action}" class="box" id="rank-form" style="max-width: 40rem">
+        <csrf-field /><input type="hidden" name="do" value="save"><input type="hidden" name="id" value="{editing}">
+        <bulma-subtitle size="5"><if cond="{isEditing}">Change the rank<else />A new rank</if></bulma-subtitle>
+        <if cond="{hasErrors}"><bulma-notification color="danger"><foreach collection="{errors}" as="e"><p>{e}</p></foreach></bulma-notification></if>
+        <div class="columns">
+            <div class="column"><div class="field"><label class="label is-small" for="br-name">Name</label><input class="input" id="br-name" name="name" value="{form[name]}" maxlength="40" required placeholder="Veteran"></div></div>
+            <div class="column is-3"><div class="field"><label class="label is-small" for="br-badge">Badge</label><input class="input" id="br-badge" name="badge" value="{form[badge]}" maxlength="4" placeholder="★"></div></div>
+        </div>
+        <div class="columns">
+            <div class="column"><div class="field"><label class="label is-small">Name colour</label>
+                <label class="checkbox"><if cond="{form[hasColor]}"><input type="checkbox" name="color_on" value="1" checked><else /><input type="checkbox" name="color_on" value="1"></if> Colour their name</label>
+                <input type="color" name="color" value="{form[colorValue]}" aria-label="Colour" class="ml-2"></div></div>
+            <div class="column"><div class="field"><label class="label is-small" for="br-min">Earned from … posts</label><input class="input" id="br-min" name="min" value="{form[min]}" inputmode="numeric" placeholder="Empty = given by hand"></div></div>
+        </div>
+        <label class="checkbox mb-4"><if cond="{form[default]}"><input type="checkbox" name="default" value="1" checked><else /><input type="checkbox" name="default" value="1"></if> The default (everyone without another rank)</label>
+        <div class="buttons"><button type="submit" class="button is-primary">Save the rank</button><if cond="{isEditing}"><a class="button" href="{action}">New rank instead</a></if></div>
+    </form>
+</admin-layout>

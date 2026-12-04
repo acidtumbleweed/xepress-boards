@@ -1,0 +1,62 @@
+<admin-layout title="Forums">
+    <div class="page-head">
+        <bulma-title size="3">🗂️ Forums</bulma-title>
+        <div class="buttons">
+            <a class="button is-small" href="{siteUrl}" target="_blank">View the forums</a>
+            <a class="button is-small" href="{ranksUrl}">🎖️ Ranks</a>
+            <a class="button is-small" href="{peopleUrl}">👥 People</a>
+            <if cond="{accessUrl}"><a class="button is-small" href="{accessUrl}">🔑 Who runs them</a><a class="button is-small" href="{plugin[settingsUrl]}">Settings</a></if>
+            <a class="button is-primary is-small" href="{newCategoryUrl}">New category</a>
+        </div>
+    </div>
+    <if cond="{problem}"><bulma-notification color="warning">The forums' address didn't take: {problem} Until then they're at <a href="{siteUrl}">{siteUrl}</a>.</bulma-notification></if>
+    <p class="mb-4 xp-muted">{counts[topics]} topics · {counts[posts]} posts · {counts[members]} people have posted. Run by {managers}.
+        Each category and forum says who may <strong>see</strong> it, <strong>start topics</strong>, <strong>reply</strong> and <strong>moderate</strong>, by the lowest role
+        (People → Roles; higher roles may too). A forum takes its category's rules unless it has its own.</p>
+
+    <foreach collection="{categories}" as="c">
+        <div class="box">
+            <div class="is-flex is-justify-content-space-between is-align-items-start is-flex-wrap-wrap">
+                <div>
+                    <bulma-subtitle size="4"><if cond="{c[icon]}">{c[icon]} </if><a href="{c[editUrl]}">{c[name]}</a></bulma-subtitle>
+                    <p class="is-size-7 xp-muted"><foreach collection="{c[rules]}" as="r">{r[action]}: <strong>{r[who]}</strong><is_last not> · </is_last></foreach></p>
+                </div>
+                <form method="post" action="{action}" class="buttons are-small">
+                    <csrf-field /><input type="hidden" name="id" value="{c[id]}">
+                    <button class="button" name="do" value="up" title="Move up">↑</button><button class="button" name="do" value="down" title="Move down">↓</button>
+                    <a class="button" href="{c[editUrl]}">Edit</a>
+                    <a class="button is-primary is-outlined" href="{c[newForumUrl]}">＋ Forum</a>
+                    <if cond="{c[hasForums]}"><else /><button class="button is-danger is-outlined" name="do" value="delete" data-confirm="{c[confirm]}">Delete</button></if>
+                </form>
+            </div>
+            <foreach collection="{c[forums]}" as="f">
+                <is_first><table class="table is-fullwidth is-hoverable mt-3"><thead><tr><th>Forum</th><th>Who may</th><th class="has-text-right">Topics</th><th class="has-text-right">Posts</th><th></th></tr></thead><tbody></is_first>
+                <tr>
+                    <td><if cond="{f[icon]}">{f[icon]} </if><a class="has-text-weight-semibold" href="{f[editUrl]}">{f[name]}</a><p class="is-size-7 xp-muted"><a href="{f[url]}" target="_blank">/f/{f[slug]}</a> {f[description]}</p></td>
+                    <td class="is-size-7"><if cond="{f[inherits]}"><span class="xp-muted">Like its category</span><else /><foreach collection="{f[rules]}" as="r">{r[action]}: <strong>{r[who]}</strong><is_last not><br></is_last></foreach></if></td>
+                    <td class="has-text-right">{f[topics]}</td>
+                    <td class="has-text-right">{f[posts]}</td>
+                    <td class="has-text-right">
+                        <form method="post" action="{action}" class="buttons are-small is-right is-flex-wrap-nowrap">
+                            <csrf-field /><input type="hidden" name="id" value="{f[id]}">
+                            <button class="button" name="do" value="up" title="Move up">↑</button><button class="button" name="do" value="down" title="Move down">↓</button>
+                            <a class="button" href="{f[editUrl]}">Edit</a>
+                            <button class="button is-danger is-outlined" name="do" value="delete" data-confirm="{f[confirm]}">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                <is_last></tbody></table></is_last>
+            <else />
+                <p class="mt-3 xp-muted">No forums in this category yet. <a href="{c[newForumUrl]}">Add one</a>.</p>
+            </foreach>
+        </div>
+    <else />
+        <div class="box has-text-centered py-6"><p class="mb-3">No categories yet.</p><a class="button is-primary" href="{newCategoryUrl}">Make the first one</a></div>
+    </foreach>
+
+    <div class="box content is-size-7">
+        <p><strong>Linking from articles and pages:</strong> the editor's 🗂️ button links to a forum or topic. The <strong>Component</strong> button places
+            <em>Forums</em> (the index or one category), <em>Latest topics</em>, <em>Forum topic</em> (a card for one topic) and <em>Who's here</em>; they
+            also go in your theme's regions (Appearance → Layout). Or point a menu item at <a href="{siteUrl}">{siteUrl}</a>.</p>
+    </div>
+</admin-layout>

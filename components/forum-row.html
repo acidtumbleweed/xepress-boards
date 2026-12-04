@@ -1,0 +1,12 @@
+<div class="xb-row xb-forum-row" class:is-new="{forum[new]}">
+    <span class="xb-icon" aria-hidden="true">{forum[icon]}</span>
+    <div class="xb-main">
+        <a class="xb-title" href="{forum[url]}">{forum[name]}</a><if cond="{forum[new]}"> <span class="xb-new">new</span></if>
+        <if cond="{forum[description]}"><p class="xb-muted">{forum[description]}</p></if>
+    </div>
+    <if cond="{stats}"><div class="xb-stats"><span><strong>{forum[topics]}</strong> topics</span><span><strong>{forum[posts]}</strong> posts</span></div></if>
+    <div class="xb-last">
+        <if cond="{forum[hasLast]}"><a href="{forum[last][url]}">{forum[last][title]}</a><br><span class="xb-muted">by <boards-name person="{forum[last][who]}" />, <boards-when date="{forum[last][date]}" iso="{forum[last][iso]}" /></span>
+        <else /><span class="xb-muted">No posts yet</span></if>
+    </div>
+</div>

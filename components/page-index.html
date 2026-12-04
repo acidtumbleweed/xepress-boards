@@ -1,0 +1,17 @@
+<div class="xb">
+    <boards-bar bar="{bar}" />
+    <foreach collection="{categories}" as="c">
+        <section class="xb-category" id="{c[anchor]}">
+            <header class="xb-category-head"><h2><if cond="{c[icon]}">{c[icon]} </if>{c[name]}</h2><if cond="{c[description]}"><p>{c[description]}</p></if></header>
+            <foreach collection="{c[forums]}" as="f">
+                <boards-forum-row forum="{f}" stats="true" />
+            <else />
+                <p class="xb-empty">No forums here yet.</p>
+            </foreach>
+        </section>
+    <else />
+        <div class="xb-box xb-empty">There aren't any forums you can see yet.</div>
+    </foreach>
+    <p class="xb-totals xb-muted">{totals[topics]} topics · {totals[posts]} posts · {totals[members]} members who've posted</p>
+    <boards-here here="{here}" />
+</div>

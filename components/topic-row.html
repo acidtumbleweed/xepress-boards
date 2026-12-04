@@ -1,0 +1,10 @@
+<div class="xb-row xb-topic-row" class:is-new="{topic[new]}" class:is-pinned="{topic[pinned]}" class:is-hidden="{topic[hidden]}">
+    <span class="xb-icon" aria-hidden="true"><if cond="{topic[pinned]}">📌<elseif cond="{topic[locked]}" />🔒<else />💬</if></span>
+    <div class="xb-main">
+        <a class="xb-title" href="{topic[url]}">{topic[title]}</a><if cond="{topic[new]}"> <span class="xb-new">new</span></if><if cond="{topic[hidden]}"> <span class="xb-tag">hidden</span></if>
+        <p class="xb-muted">by <boards-name person="{topic[starter]}" /></p>
+        <if cond="{topic[excerpt]?}"><p class="xb-excerpt">{topic[excerpt]}</p></if>
+    </div>
+    <div class="xb-stats"><span><strong>{topic[replies]}</strong> replies</span><span><strong>{topic[views]}</strong> views</span></div>
+    <div class="xb-last"><a href="{topic[last][url]}"><boards-when date="{topic[last][date]}" iso="{topic[last][iso]}" /></a><br><span class="xb-muted">by <boards-name person="{topic[last][who]}" /></span></div>
+</div>

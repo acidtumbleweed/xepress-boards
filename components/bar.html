@@ -1,0 +1,15 @@
+<nav class="xb-bar" aria-label="Forums">
+    <a class="xb-home" href="{bar[home]}">🗂️ {bar[title]}</a>
+    <form class="xb-search" method="get" action="{bar[search]}" role="search">
+        <input type="search" name="q" value="{bar[q]}" placeholder="Search the forums" aria-label="Search the forums">
+    </form>
+    <span class="xb-me">
+        <if cond="{bar[signedIn]}">
+            <a href="{bar[meUrl]}" title="Your forum profile"><boards-avatar person="{bar[me]}" /> Your profile</a>
+            <form method="post" action="{bar[markRead]}" class="xb-inline"><input type="hidden" name="_token" value="{bar[token]}"><button type="submit" class="xb-link">Mark all read</button></form>
+            <if cond="{bar[manage]}"><a href="{bar[manage]}">⚙️ Manage</a></if>
+        <else />
+            <a href="{bar[signIn]}">Sign in to post</a>
+        </if>
+    </span>
+</nav>

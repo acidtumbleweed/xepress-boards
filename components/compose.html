@@ -1,0 +1,13 @@
+<div class="xb-compose" data-upload="{compose[uploadUrl]}" data-token="{compose[token]}">
+    <div class="xb-tools" role="toolbar" aria-label="Formatting" hidden>
+        <button type="button" data-wrap="**" title="Bold"><b>B</b></button>
+        <button type="button" data-wrap="*" title="Italic"><i>I</i></button>
+        <button type="button" data-line="> " title="Quote">❝</button>
+        <button type="button" data-wrap="`" title="Code">&lt;/&gt;</button>
+        <button type="button" data-link title="Link">🔗</button>
+        <if cond="{compose[uploadUrl]}"><button type="button" data-upload-button title="Add a picture">🖼️</button><input type="file" accept="image/*" data-upload-input hidden></if>
+        <span class="xb-tools-note" data-upload-note></span>
+    </div>
+    <textarea name="{name}" rows="{rows}" maxlength="20000" required aria-label="{label}" placeholder="{label}">{value}</textarea>
+    <p class="xb-help xb-muted">{compose[help]}</p>
+</div>

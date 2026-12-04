@@ -1,0 +1,5 @@
+<div class="xb xb-embed xb-here">
+    <if cond="{title}"><h3 class="xb-h">{title}</h3></if>
+    <p><if cond="{count}" eq="0">Nobody signed in right now.<else /><foreach collection="{people}" as="p"><boards-name person="{p}" /><is_last not>, </is_last></foreach><if cond="{hidden}" gt="0"><if cond="{hasPeople}">, and </if>{hidden} private</if>.</if></p>
+    <p class="xb-small"><a href="{home}">Visit the forums →</a></p>
+</div>

@@ -1,0 +1,18 @@
+<div class="xb">
+    <boards-bar bar="{bar}" />
+    <form method="post" action="{action}" class="xb-box xb-write">
+        <input type="hidden" name="_token" value="{compose[token]}">
+        <if cond="{hasErrors}"><div class="xb-errors" role="alert"><foreach collection="{errors}" as="e"><p>{e}</p></foreach></div></if>
+        <if cond="{withTitle}"><label class="xb-label">Title <input type="text" name="title" value="{form[title]}" maxlength="120" required class="xb-input"></label></if>
+        <boards-compose compose="{compose}" name="body" rows="12" label="What you want to say" value="{form[body]}" />
+        <if cond="{newTopic}">
+            <fieldset class="xb-fieldset"><legend>Who can reply</legend>
+                <select name="mode"><foreach collection="{modes}" as="m"><if cond="{m[selected]}"><option value="{m[value]}" selected>{m[label]}</option><else /><option value="{m[value]}">{m[label]}</option></if></foreach></select>
+                <select name="roles" aria-label="Which roles"><foreach collection="{roles}" as="r"><if cond="{r[selected]}"><option value="{r[value]}" selected>{r[label]}</option><else /><option value="{r[value]}">{r[label]}</option></if></foreach></select>
+                <p class="xb-help xb-muted">“Only…” uses the second list. Moderators can always reply.</p>
+            </fieldset>
+        </if>
+        <div class="xb-actions"><button type="submit" class="xb-button is-primary">{button}</button> <a href="{cancelUrl}">Cancel</a></div>
+    </form>
+    <boards-here here="{here}" />
+</div>
