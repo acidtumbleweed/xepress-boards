@@ -3,11 +3,12 @@
 A community forum for [xepress](https://github.com/acidtumbleweed/xepress) sites, in the style of phpBB: categories
 of forums, topics and replies, moderation, reports, ranks with coloured names, profiles and who's here.
 
-Needs xepress with plugin pages (`Api::Page`, `Api::Address`): the release after 0.2.0.
+Needs xepress 0.3.0 or newer and PHP 8.2 (plugin.json `requires`).
 
 ## Install
 
-Admin → Plugins → **Upload a plugin**: this repository's .zip (GitHub's *Code → Download ZIP* works as it is), then
+Admin → Plugins → **Find plugins** lists it in the official marketplace: **Install**, then **Switch on**. Or upload this
+repository's .zip in Admin → Plugins (GitHub's *Code → Download ZIP* works as it is), then
 **Switch on**. Installing and switching on need your password, like any plugin. The forums are at **/forum** (change it
 in the plugin's Settings), with two categories to start from: *Official* (Announcements: only admins and up start
 topics) and *Community* (General: any member).
